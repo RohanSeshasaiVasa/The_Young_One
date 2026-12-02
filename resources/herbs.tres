@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="FoodData" format=3 uid="uid://dfl2u5ntr5x2w"]
+
+[ext_resource type="Script" uid="uid://gdy6erir6af8" path="res://scripts/food_data.gd" id="1_80eio"]
+
+[resource]
+script = ExtResource("1_80eio")
+display_name = "Herbs"
+color = Color(0.19948044, 0.542274, 0.19668284, 1)
+spoil_days = 3
+metadata/_custom_type_script = "uid://gdy6erir6af8"

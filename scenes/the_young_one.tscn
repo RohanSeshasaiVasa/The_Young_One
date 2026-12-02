@@ -4,16 +4,27 @@
 [ext_resource type="Texture2D" uid="uid://h8p0vtvqhvrw" path="res://assets/icon.svg" id="1_mdlp5"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_bde3n"]
-radius = 32.0
+radius = 31.400637
 
-[node name="TheYoungOne" type="CharacterBody2D" unique_id=1153918297]
+[sub_resource type="CircleShape2D" id="CircleShape2D_giyli"]
+radius = 40.0
+
+[node name="TheYoungOne" type="CharacterBody2D" unique_id=521247808]
+motion_mode = 1
 script = ExtResource("1_hjgbm")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1728099802]
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=623942321]
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("1_mdlp5")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2012076748]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=868659731]
 shape = SubResource("CircleShape2D_bde3n")
 
-[node name="Camera2D" type="Camera2D" parent="." unique_id=1922735391]
+[node name="Camera2D" type="Camera2D" parent="." unique_id=2126768048]
+
+[node name="PickupZone" type="Area2D" parent="." unique_id=2001599655]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PickupZone" unique_id=750157499]
+shape = SubResource("CircleShape2D_giyli")
