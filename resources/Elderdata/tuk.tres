@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="ElderData" format=3 uid="uid://b87rtgrqstqrk"]
+
+[ext_resource type="Script" uid="uid://gdy6erir6af8" path="res://scripts/food_data.gd" id="1_tufhq"]
+[ext_resource type="Resource" uid="uid://dfl2u5ntr5x2w" path="res://resources/Foods/herbs.tres" id="2_ns6lu"]
+[ext_resource type="Script" uid="uid://o3ms37tppswk" path="res://scripts/elder_data.gd" id="2_x2sr6"]
+
+[resource]
+script = ExtResource("2_x2sr6")
+display_name = "Old Tuk"
+color = Color(0.48235294, 0.25882354, 0.16862746, 1)
+intro_line = "This cough... only herbs ease it."
+daily_needs = 1
+accepted_foods = Array[ExtResource("1_tufhq")]([ExtResource("2_ns6lu")])
+skill_id = "basket"
+skill_name = "Basket weaving"
+metadata/_custom_type_script = "uid://o3ms37tppswk"

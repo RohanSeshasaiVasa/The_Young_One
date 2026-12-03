@@ -34,3 +34,23 @@ unique_name_in_owner = true
 layout_mode = 2
 theme_override_constants/separation = 6
 alignment = 1
+
+[node name="TopLeft" type="MarginContainer" parent="." unique_id=1046397995]
+offset_right = 40.0
+offset_bottom = 40.0
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="VBoxContainer" type="VBoxContainer" parent="TopLeft" unique_id=56582147]
+layout_mode = 2
+
+[node name="DayLabel" type="Label" parent="TopLeft/VBoxContainer" unique_id=1916465665]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+
+[node name="DayLightBar" type="ProgressBar" parent="TopLeft/VBoxContainer" unique_id=89252394]
+unique_name_in_owner = true
+layout_mode = 2

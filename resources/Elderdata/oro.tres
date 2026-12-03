@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ElderData" format=3 uid="uid://bnrkuholkeq8x"]
+
+[ext_resource type="Script" uid="uid://gdy6erir6af8" path="res://scripts/food_data.gd" id="1_gotwd"]
+[ext_resource type="Script" uid="uid://o3ms37tppswk" path="res://scripts/elder_data.gd" id="2_rb8i4"]
+
+[resource]
+script = ExtResource("2_rb8i4")
+display_name = "Blind Oro"
+color = Color(0.8414655, 0.1588184, 0.43418375, 1)
+intro_line = "My eyes are gone, but I remember the old paths."
+skill_id = "map"
+skill_name = "The Old Path"
+metadata/_custom_type_script = "uid://o3ms37tppswk"

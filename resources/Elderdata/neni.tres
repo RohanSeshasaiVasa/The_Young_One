@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ElderData" format=3 uid="uid://cixst6kgmqogr"]
+
+[ext_resource type="Script" uid="uid://gdy6erir6af8" path="res://scripts/food_data.gd" id="1_rcdwq"]
+[ext_resource type="Script" uid="uid://o3ms37tppswk" path="res://scripts/elder_data.gd" id="2_7gd2r"]
+
+[resource]
+script = ExtResource("2_7gd2r")
+display_name = "Grandmother Neni"
+color = Color(0.16488132, 0.40859297, 0.42951855, 1)
+intro_line = "I know every plant in the forest. Keep me fed and I'll share."
+skill_id = "mushrooms"
+skill_name = "Mushroom lore"
+metadata/_custom_type_script = "uid://o3ms37tppswk"

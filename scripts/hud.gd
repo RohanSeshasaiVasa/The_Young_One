@@ -7,6 +7,8 @@ const SLOT_SIZE := Vector2(48, 48)
 
 @onready var basket_label: Label = %BasketLabel
 @onready var slots: HBoxContainer = %Slots
+@onready var day_label: Label = %DayLabel
+@onready var daylight_bar: ProgressBar = %DayLightBar
 
 func _ready() -> void:
 	if player == null:
@@ -15,6 +17,10 @@ func _ready() -> void:
 	player.basket_changed.connect(_refresh)
 	player.basket_full.connect(_flash_full)
 	_refresh()
+	
+func _process(delta: float) -> void:
+	day_label.text = "Day %d / %d" % [GameState.day, GameState.MAX_DAYS]
+	daylight_bar.value = GameState.get_daylight()
 	
 func _refresh() -> void:
 	basket_label.text = "Basket %d / %d" % [player.basket.size(), player.basket_capacity]

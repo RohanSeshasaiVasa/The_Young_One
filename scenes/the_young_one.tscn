@@ -24,7 +24,7 @@ shape = SubResource("CircleShape2D_bde3n")
 
 [node name="PickupZone" type="Area2D" parent="." unique_id=2001599655]
 collision_layer = 0
-collision_mask = 2
+collision_mask = 6
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PickupZone" unique_id=750157499]
 shape = SubResource("CircleShape2D_giyli")
