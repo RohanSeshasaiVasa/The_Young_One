@@ -5,13 +5,14 @@
 [ext_resource type="Script" uid="uid://o3ms37tppswk" path="res://scripts/elder_data.gd" id="2_a66rw"]
 [ext_resource type="Resource" uid="uid://jc0477ausiuy" path="res://resources/Foods/fish.tres" id="3_c28co"]
 [ext_resource type="Resource" uid="uid://dydr41bnampwp" path="res://resources/Foods/mushroom.tres" id="4_fymdu"]
+[ext_resource type="Resource" uid="uid://d0q0vqnc8xahv" path="res://resources/Foods/toadstool.tres" id="5_c28co"]
 
 [resource]
 script = ExtResource("2_a66rw")
 display_name = "Old Ama"
 color = Color(0.48395693, 0.50425345, 0.112303846, 1)
 intro_line = "My teeth are long gone, child. Only soft food for me."
-accepted_foods = Array[ExtResource("1_dyulf")]([ExtResource("2_2upll"), ExtResource("3_c28co"), ExtResource("4_fymdu")])
+accepted_foods = Array[ExtResource("1_dyulf")]([ExtResource("2_2upll"), ExtResource("3_c28co"), ExtResource("4_fymdu"), ExtResource("5_c28co")])
 skill_id = "fishing"
 skill_name = "Fishing"
 metadata/_custom_type_script = "uid://o3ms37tppswk"

@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://ddkxim3apxnwo"]
+
+[ext_resource type="PackedScene" uid="uid://ty8m7iikr62k" path="res://scenes/food_pickup.tscn" id="1_5c0jy"]
+[ext_resource type="Resource" uid="uid://d0q0vqnc8xahv" path="res://resources/Foods/toadstool.tres" id="2_o4ndc"]
+
+[node name="toadstoolPickup" unique_id=1756093116 instance=ExtResource("1_5c0jy")]
+data = ExtResource("2_o4ndc")
+
+[node name="Sprite2D" parent="." index="0" unique_id=897905504]
+modulate = Color(0.23137255, 0.23137255, 0.23137255, 1)

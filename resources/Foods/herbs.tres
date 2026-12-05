@@ -7,4 +7,5 @@ script = ExtResource("1_80eio")
 display_name = "Herbs"
 color = Color(0.19948044, 0.542274, 0.19668284, 1)
 spoil_days = 3
+regrow_days = 3
 metadata/_custom_type_script = "uid://gdy6erir6af8"

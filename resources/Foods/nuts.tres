@@ -7,4 +7,5 @@ script = ExtResource("1_skt0k")
 display_name = "Nuts"
 color = Color(0.34789827, 0.25755998, 0.1680839, 1)
 spoil_days = -1
+regrow_days = 3
 metadata/_custom_type_script = "uid://gdy6erir6af8"

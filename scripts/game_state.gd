@@ -3,17 +3,21 @@ extends Node
 signal store_changed
 signal day_started(day: int)
 signal day_ended(day: int)
+signal skill_learned(skill_id: String)
+signal message_posted(text: String)
 
 const MAX_DAYS := 7
-const DAY_LENGTH := 10.0 # Change this in future
+const DAY_LENGTH := 120.0 # Change this in future
 
 var store: Array[StoredFood] = []
+var results: Array[Dictionary] = []
 var day: int = 1
 var time_left: float = DAY_LENGTH
-var is_day_running: bool = true
+var is_day_running: bool = false
 var stored_today: int = 0
 var lost_today: int = 0
 var spoiled_today: Array[StoredFood] = []
+var skills: Array[String] = []
 
 func _process(delta: float) -> void:
 	if not is_day_running:
@@ -47,6 +51,9 @@ func reset() -> void:
 	lost_today = 0
 	is_day_running = true
 	spoiled_today.clear()
+	skills.clear()
+	results.clear()
+	store_changed.emit()
 
 func start_next_day() -> void:
 	day += 1
@@ -90,8 +97,23 @@ func take_food_for(accepted: Array[FoodData]) -> StoredFood:
 	for item in store:
 		if not accepted.is_empty() and not accepted.has(item.data):
 			continue
+		if item.data.is_poisonous and has_skill("mushrooms"):
+			continue
 		if best == null or item.days_until_spoiled() < best.days_until_spoiled():
 			best = item
 	if best:
 		store.erase(best)
 	return best
+
+func has_skill(skill_id: String) -> bool:
+	return skills.has(skill_id)
+	
+func learn_skill(skill_id: String) -> void:
+	if has_skill(skill_id):
+		return
+	skills.append(skill_id)
+	skill_learned.emit(skill_id)
+	
+func post_message(text: String) -> void:
+	message_posted.emit(text)
+	

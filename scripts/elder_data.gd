@@ -10,4 +10,4 @@ extends Resource
 @export_group("Skill")
 @export var skill_id: String = ""
 @export var skill_name: String = ""
-@export var nights_to_reach: int = 2
+@export var nights_to_teach: int = 2

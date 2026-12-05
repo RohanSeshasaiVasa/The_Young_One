@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://b148m8qt0or52"]
+
+[ext_resource type="PackedScene" uid="uid://ty8m7iikr62k" path="res://scenes/food_pickup.tscn" id="1_g1c2y"]
+
+[node name="BerriesPickup" unique_id=1756093116 instance=ExtResource("1_g1c2y")]

@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://d1nqq5r3vasgi"]
+
+[ext_resource type="Script" uid="uid://c1oc03h223kq7" path="res://scripts/skill_gate.gd" id="1_e06ps"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bde3n"]
+size = Vector2(64, 256)
+
+[node name="SkillGate" type="StaticBody2D" unique_id=1749420169]
+script = ExtResource("1_e06ps")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1915754248]
+offset_left = -32.0
+offset_top = -128.0
+offset_right = 32.0
+offset_bottom = 128.0
+color = Color(0.031326257, 0.19903865, 0.06766961, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1554348379]
+shape = SubResource("RectangleShape2D_bde3n")

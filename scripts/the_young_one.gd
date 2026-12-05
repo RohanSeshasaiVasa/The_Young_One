@@ -11,7 +11,7 @@ var basket: Array[FoodData] = []
 
 @onready var pickup_zone: Area2D = $PickupZone
 
-func _physics_process(delta: float) -> void:
+func _physics_process(_delta: float) -> void:
 	var direction := Input.get_vector("move_left", "move_right", "move_up", "move_down")
 	velocity = direction * speed
 	move_and_slide()
@@ -19,7 +19,6 @@ func _physics_process(delta: float) -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("interact"):
 		var target := _get_nearest_interactable()
-		print("Target: ", target, " | basket: ", basket.size())
 		if target:
 			target.interact(self)
 		else:
@@ -46,13 +45,20 @@ func try_pickup() -> void:
 	var pickup := _get_nearest_pickup()
 	if pickup == null:
 		return
+	var food := pickup.data
+	
+	if food.required_skill != "" and not GameState.has_skill(food.required_skill):
+		GameState.post_message(food.locked_message)
+		return
+	if food.is_poisonous and GameState.has_skill("mushrooms"):
+		GameState.post_message("That one's poisonous. Better leave it.")
+		return
 	if basket.size() >= basket_capacity:
 		basket_full.emit()
 		return
 		
 	basket.append(pickup.data)
-	print("Picked up  %s (%d/%d)" % [pickup.data.display_name, basket.size(), basket_capacity])
-	pickup.queue_free()
+	pickup.harvest()
 	basket_changed.emit()
 	
 func _get_nearest_pickup() -> FoodPickup:
@@ -60,10 +66,18 @@ func _get_nearest_pickup() -> FoodPickup:
 	var nearest_dist := INF
 	for area in pickup_zone.get_overlapping_areas():
 		var pickup := area as FoodPickup
-		if pickup == null:
+		if pickup == null or pickup.harvested:
 			continue
 		var dist := global_position.distance_squared_to(pickup.global_position)
 		if dist < nearest_dist:
 			nearest = pickup
 			nearest_dist = dist
 	return nearest
+
+func _ready() -> void:
+	GameState.skill_learned.connect(_on_skill_learned)
+	
+func _on_skill_learned(skill_id: String) -> void:
+	if skill_id == "basket":
+		basket_capacity += 3
+		basket_changed.emit()

@@ -2,23 +2,51 @@
 
 [ext_resource type="PackedScene" uid="uid://dkjbihsjkvi1a" path="res://scenes/the_young_one.tscn" id="1_1vads"]
 [ext_resource type="Script" uid="uid://bobdiphmo3cq6" path="res://scripts/openworld.gd" id="1_gi40t"]
-[ext_resource type="PackedScene" uid="uid://ty8m7iikr62k" path="res://scenes/food_pickup.tscn" id="2_djfly"]
 [ext_resource type="PackedScene" uid="uid://bpxikyf3vvy0" path="res://scenes/hud.tscn" id="3_gkin1"]
 [ext_resource type="PackedScene" uid="uid://cjba36p5v3ecm" path="res://scenes/food_store.tscn" id="4_yp2p8"]
 [ext_resource type="Script" uid="uid://xq70jovkhhcq" path="res://scripts/day_night.gd" id="5_0txlk"]
-[ext_resource type="Resource" uid="uid://jc0477ausiuy" path="res://resources/Foods/fish.tres" id="6_lwfrx"]
+[ext_resource type="Script" uid="uid://dypc2cff1h5p1" path="res://scripts/food_area.gd" id="5_ib6ow"]
+[ext_resource type="PackedScene" uid="uid://btaekpquqxl6n" path="res://scenes/food scenes/herbs_pickup.tscn" id="6_ne5gy"]
+[ext_resource type="PackedScene" uid="uid://b7xokx67dvbhp" path="res://scenes/food scenes/nuts_pickup.tscn" id="7_he85q"]
 [ext_resource type="PackedScene" uid="uid://dofad8e0djck8" path="res://scenes/day_summary.tscn" id="7_p1yt6"]
-[ext_resource type="Resource" uid="uid://dfl2u5ntr5x2w" path="res://resources/Foods/herbs.tres" id="7_tmooy"]
-[ext_resource type="Resource" uid="uid://dydr41bnampwp" path="res://resources/Foods/mushroom.tres" id="8_bmjp4"]
-[ext_resource type="Resource" uid="uid://dx8xwjuwt3ko1" path="res://resources/Foods/nuts.tres" id="9_ne5gy"]
+[ext_resource type="PackedScene" uid="uid://cekiycs2b4cis" path="res://scenes/food scenes/mushroom_pickup.tscn" id="8_yggrf"]
+[ext_resource type="PackedScene" uid="uid://ddkxim3apxnwo" path="res://scenes/food scenes/toadstool_pickup.tscn" id="9_j1rvj"]
 [ext_resource type="PackedScene" uid="uid://dcppel6ynwdra" path="res://scenes/elder.tscn" id="10_tmooy"]
+[ext_resource type="PackedScene" uid="uid://b148m8qt0or52" path="res://scenes/food scenes/berries_pickup.tscn" id="11_bmjp4"]
 [ext_resource type="Resource" uid="uid://dmoin81ml46t5" path="res://resources/Elderdata/ama.tres" id="11_sltxh"]
 [ext_resource type="Resource" uid="uid://bnrkuholkeq8x" path="res://resources/Elderdata/oro.tres" id="12_yggrf"]
 [ext_resource type="Resource" uid="uid://b87rtgrqstqrk" path="res://resources/Elderdata/tuk.tres" id="13_j1rvj"]
 [ext_resource type="Resource" uid="uid://cixst6kgmqogr" path="res://resources/Elderdata/neni.tres" id="14_ib6ow"]
+[ext_resource type="PackedScene" uid="uid://dlmdfl1kk52nh" path="res://scenes/food scenes/fish_pickup.tscn" id="16_ib6ow"]
+[ext_resource type="PackedScene" uid="uid://d1nqq5r3vasgi" path="res://scenes/skill_gate.tscn" id="16_j1rvj"]
+[ext_resource type="PackedScene" uid="uid://csuog8mod7fig" path="res://scenes/area_zone.tscn" id="20_rr6hf"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_euywh"]
+size = Vector2(250, 5000)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bde3n"]
 size = Vector2(64, 64)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8j2p6"]
+size = Vector2(600, 64)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8gh2u"]
+size = Vector2(900, 64)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_igh4p"]
+size = Vector2(64, 1664)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_giyli"]
+size = Vector2(5200, 100)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ib6ow"]
+size = Vector2(5200, 100)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rr6hf"]
+size = Vector2(100, 5200)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_v0k4l"]
+size = Vector2(100, 5200)
 
 [node name="Openworld" type="Node2D" unique_id=360814640 node_paths=PackedStringArray("player", "spawn", "day_summary")]
 script = ExtResource("1_gi40t")
@@ -26,15 +54,49 @@ player = NodePath("Entities/TheYoungOne")
 spawn = NodePath("PlayerSpawn")
 day_summary = NodePath("DaySummary")
 
+[node name="Ground" type="ColorRect" parent="." unique_id=1052790246]
+offset_left = -2500.0
+offset_top = -2500.0
+offset_right = 2500.0
+offset_bottom = 2500.0
+color = Color(0.14438948, 0.3740488, 0.25799638, 1)
+
+[node name="MeadowPatch" type="ColorRect" parent="." unique_id=256762808]
+offset_left = -700.0
+offset_top = -1600.0
+offset_right = 700.0
+offset_bottom = -800.0
+color = Color(0.41460606, 0.54277533, 0.25189215, 1)
+
+[node name="ForestPatch" type="ColorRect" parent="." unique_id=325022201]
+offset_left = -2200.0
+offset_top = -600.0
+offset_right = -800.0
+offset_bottom = 1000.0
+color = Color(0.16761366, 0.22870672, 0.0863963, 1)
+
+[node name="River" type="ColorRect" parent="." unique_id=1921496177]
+offset_left = -2500.0
+offset_top = -2500.0
+offset_right = -2250.0
+offset_bottom = 2500.0
+color = Color(0.27637506, 0.43468633, 0.9769091, 1)
+
+[node name="RiverBody" type="StaticBody2D" parent="River" unique_id=453368045]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="River/RiverBody" unique_id=2047920867]
+position = Vector2(125, 2500)
+shape = SubResource("RectangleShape2D_euywh")
+
+[node name="GrovePatch" type="ColorRect" parent="." unique_id=1460437965]
+offset_left = 800.0
+offset_top = 900.0
+offset_right = 2500.0
+offset_bottom = 2500.0
+color = Color(0.58626, 0.48389596, 0.03190549, 1)
+
 [node name="DayNight" type="CanvasModulate" parent="." unique_id=792319325]
 script = ExtResource("5_0txlk")
-
-[node name="Ground" type="ColorRect" parent="." unique_id=1052790246]
-offset_left = -1500.0
-offset_top = -1500.0
-offset_right = 1500.0
-offset_bottom = 1500.0
-color = Color(0.14438948, 0.3740488, 0.25799638, 1)
 
 [node name="PlayerSpawn" type="Marker2D" parent="." unique_id=752922762]
 position = Vector2(-52, -67)
@@ -43,28 +105,6 @@ position = Vector2(-52, -67)
 y_sort_enabled = true
 
 [node name="TheYoungOne" parent="Entities" unique_id=521247808 instance=ExtResource("1_1vads")]
-
-[node name="FoodStore" parent="Entities" unique_id=868856012 instance=ExtResource("4_yp2p8")]
-position = Vector2(97, 0)
-
-[node name="FoodPickup" parent="Entities" unique_id=1756093116 instance=ExtResource("2_djfly")]
-position = Vector2(-334, -90)
-
-[node name="FoodPickup2" parent="Entities" unique_id=834052703 instance=ExtResource("2_djfly")]
-position = Vector2(-185, 47)
-data = ExtResource("6_lwfrx")
-
-[node name="FoodPickup3" parent="Entities" unique_id=791760276 instance=ExtResource("2_djfly")]
-position = Vector2(-336, 156)
-data = ExtResource("7_tmooy")
-
-[node name="FoodPickup4" parent="Entities" unique_id=431240530 instance=ExtResource("2_djfly")]
-position = Vector2(-122, 171)
-data = ExtResource("8_bmjp4")
-
-[node name="FoodPickup5" parent="Entities" unique_id=1763081847 instance=ExtResource("2_djfly")]
-position = Vector2(-157, -72)
-data = ExtResource("9_ne5gy")
 
 [node name="Rock" type="StaticBody2D" parent="Entities" unique_id=326699975]
 
@@ -78,23 +118,274 @@ color = Color(0.2159017, 0.21590173, 0.2159017, 1)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Entities/Rock" unique_id=547897115]
 shape = SubResource("RectangleShape2D_bde3n")
 
-[node name="Elder" parent="Entities" unique_id=1728897783 instance=ExtResource("10_tmooy")]
+[node name="Meadow" type="Node2D" parent="Entities" unique_id=125429091]
+y_sort_enabled = true
+script = ExtResource("5_ib6ow")
+area_rect = Rect2(-700, -1600, 1400, 800)
+
+[node name="BerriesPickup" parent="Entities/Meadow" unique_id=1756093116 instance=ExtResource("11_bmjp4")]
+y_sort_enabled = true
+position = Vector2(-218.16437, -1351.9155)
+
+[node name="BerriesPickup2" parent="Entities/Meadow" unique_id=1383979640 instance=ExtResource("11_bmjp4")]
+y_sort_enabled = true
+position = Vector2(12.556274, -1035.4253)
+
+[node name="BerriesPickup3" parent="Entities/Meadow" unique_id=1236740376 instance=ExtResource("11_bmjp4")]
+y_sort_enabled = true
+position = Vector2(30.554138, -1507.7316)
+
+[node name="BerriesPickup4" parent="Entities/Meadow" unique_id=514989838 instance=ExtResource("11_bmjp4")]
+y_sort_enabled = true
+position = Vector2(221.56628, -1040.4192)
+
+[node name="BerriesPickup5" parent="Entities/Meadow" unique_id=1296281553 instance=ExtResource("11_bmjp4")]
+y_sort_enabled = true
+position = Vector2(-544.65063, -896.50397)
+
+[node name="BerriesPickup6" parent="Entities/Meadow" unique_id=1495641477 instance=ExtResource("11_bmjp4")]
+y_sort_enabled = true
+position = Vector2(335.41064, -949.9913)
+
+[node name="HerbsPickup" parent="Entities/Meadow" unique_id=1931832332 instance=ExtResource("6_ne5gy")]
+y_sort_enabled = true
+position = Vector2(-544.5865, -1045.1885)
+
+[node name="HerbsPickup2" parent="Entities/Meadow" unique_id=633251806 instance=ExtResource("6_ne5gy")]
+y_sort_enabled = true
+position = Vector2(439.00916, -1069.0757)
+
+[node name="Forest" type="Node2D" parent="Entities" unique_id=1047938649]
+y_sort_enabled = true
+script = ExtResource("5_ib6ow")
+area_rect = Rect2(-2150, -550, 1300, 1500)
+
+[node name="NutsPickup" parent="Entities/Forest" unique_id=519453527 instance=ExtResource("7_he85q")]
+y_sort_enabled = true
+position = Vector2(-1701.1202, -108.2991)
+
+[node name="NutsPickup2" parent="Entities/Forest" unique_id=661263502 instance=ExtResource("7_he85q")]
+y_sort_enabled = true
+position = Vector2(-1488.4247, 533.9899)
+
+[node name="NutsPickup3" parent="Entities/Forest" unique_id=1760465768 instance=ExtResource("7_he85q")]
+y_sort_enabled = true
+position = Vector2(-1471.833, -424.51404)
+
+[node name="NutsPickup4" parent="Entities/Forest" unique_id=1536676922 instance=ExtResource("7_he85q")]
+y_sort_enabled = true
+position = Vector2(-1295.7435, 523.85504)
+
+[node name="MushroomPickup" parent="Entities/Forest" unique_id=878290005 instance=ExtResource("8_yggrf")]
+y_sort_enabled = true
+position = Vector2(-2002.0999, 815.91846)
+
+[node name="MushroomPickup2" parent="Entities/Forest" unique_id=389676490 instance=ExtResource("8_yggrf")]
+y_sort_enabled = true
+position = Vector2(-1190.7933, 707.3707)
+
+[node name="MushroomPickup3" parent="Entities/Forest" unique_id=642865350 instance=ExtResource("8_yggrf")]
+y_sort_enabled = true
+position = Vector2(-2002.0406, 514.1764)
+
+[node name="ToadstoolPickup" parent="Entities/Forest" unique_id=883167030 instance=ExtResource("9_j1rvj")]
+y_sort_enabled = true
+position = Vector2(-1095.2883, 465.6994)
+
+[node name="ToadstoolPickup2" parent="Entities/Forest" unique_id=786049890 instance=ExtResource("9_j1rvj")]
+y_sort_enabled = true
+position = Vector2(-1571.8428, 289.88275)
+
+[node name="ToadstoolPickup3" parent="Entities/Forest" unique_id=2004267867 instance=ExtResource("9_j1rvj")]
+y_sort_enabled = true
+position = Vector2(-1112.8379, 224.53302)
+
+[node name="HerbsPickup" parent="Entities/Forest" unique_id=253828779 instance=ExtResource("6_ne5gy")]
+y_sort_enabled = true
+position = Vector2(-1180.0037, 322.7978)
+
+[node name="OldGrove" type="Node2D" parent="Entities" unique_id=127247159]
+y_sort_enabled = true
+script = ExtResource("5_ib6ow")
+area_rect = Rect2(860, 960, 1590, 1490)
+
+[node name="HerbsPickup" parent="Entities/OldGrove" unique_id=1332996053 instance=ExtResource("6_ne5gy")]
+y_sort_enabled = true
+position = Vector2(1404.4519, 1398.9349)
+
+[node name="HerbsPickup2" parent="Entities/OldGrove" unique_id=2087002148 instance=ExtResource("6_ne5gy")]
+y_sort_enabled = true
+position = Vector2(1669.4202, 2036.5697)
+
+[node name="HerbsPickup3" parent="Entities/OldGrove" unique_id=1788397658 instance=ExtResource("6_ne5gy")]
+y_sort_enabled = true
+position = Vector2(1690.0895, 1085.0115)
+
+[node name="HerbsPickup4" parent="Entities/OldGrove" unique_id=1683627234 instance=ExtResource("6_ne5gy")]
+y_sort_enabled = true
+position = Vector2(1909.4551, 2026.5083)
+
+[node name="BerriesPickup" parent="Entities/OldGrove" unique_id=221171362 instance=ExtResource("11_bmjp4")]
+y_sort_enabled = true
+position = Vector2(1029.5028, 2316.4553)
+
+[node name="BerriesPickup2" parent="Entities/OldGrove" unique_id=2103867880 instance=ExtResource("11_bmjp4")]
+y_sort_enabled = true
+position = Vector2(2040.1981, 2208.694)
+
+[node name="BerriesPickup3" parent="Entities/OldGrove" unique_id=1635826245 instance=ExtResource("11_bmjp4")]
+y_sort_enabled = true
+position = Vector2(1029.5764, 2016.8998)
+
+[node name="BerriesPickup4" parent="Entities/OldGrove" unique_id=297399642 instance=ExtResource("11_bmjp4")]
+y_sort_enabled = true
+position = Vector2(2025.2771, 2030.7201)
+
+[node name="NutsPickup" parent="Entities/OldGrove" unique_id=604938385 instance=ExtResource("7_he85q")]
+y_sort_enabled = true
+position = Vector2(2159.1746, 1968.774)
+
+[node name="NutsPickup2" parent="Entities/OldGrove" unique_id=1109768791 instance=ExtResource("7_he85q")]
+y_sort_enabled = true
+position = Vector2(1565.5009, 1794.2314)
+
+[node name="NutsPickup3" parent="Entities/OldGrove" unique_id=1836225663 instance=ExtResource("7_he85q")]
+y_sort_enabled = true
+position = Vector2(2137.3123, 1729.3552)
+
+[node name="NutsPickup4" parent="Entities/OldGrove" unique_id=116643608 instance=ExtResource("7_he85q")]
+y_sort_enabled = true
+position = Vector2(2053.6396, 1826.908)
+
+[node name="Village" type="Node2D" parent="Entities" unique_id=950315220]
+y_sort_enabled = true
+
+[node name="FoodStore" parent="Entities/Village" unique_id=868856012 instance=ExtResource("4_yp2p8")]
+y_sort_enabled = true
+position = Vector2(97, 0)
+
+[node name="Elder" parent="Entities/Village" unique_id=1728897783 instance=ExtResource("10_tmooy")]
+y_sort_enabled = true
 position = Vector2(255, 43)
 data = ExtResource("11_sltxh")
 
-[node name="Elder2" parent="Entities" unique_id=1400399198 instance=ExtResource("10_tmooy")]
+[node name="Elder2" parent="Entities/Village" unique_id=1400399198 instance=ExtResource("10_tmooy")]
+y_sort_enabled = true
 position = Vector2(-111, 253)
 data = ExtResource("12_yggrf")
 
-[node name="Elder3" parent="Entities" unique_id=1084001470 instance=ExtResource("10_tmooy")]
+[node name="Elder3" parent="Entities/Village" unique_id=1084001470 instance=ExtResource("10_tmooy")]
+y_sort_enabled = true
 position = Vector2(84, 217)
 data = ExtResource("13_j1rvj")
 
-[node name="Elder4" parent="Entities" unique_id=708273559 instance=ExtResource("10_tmooy")]
+[node name="Elder4" parent="Entities/Village" unique_id=708273559 instance=ExtResource("10_tmooy")]
+y_sort_enabled = true
 position = Vector2(244, 191)
 data = ExtResource("14_ib6ow")
+
+[node name="River" type="Node2D" parent="Entities" unique_id=606418915]
+y_sort_enabled = true
+script = ExtResource("5_ib6ow")
+area_rect = Rect2(-2270, -500, 20, 1400)
+margin = 0.0
+
+[node name="FishPickup" parent="Entities/River" unique_id=595135218 instance=ExtResource("16_ib6ow")]
+y_sort_enabled = true
+position = Vector2(-2263.409, -112.76721)
+
+[node name="FishPickup2" parent="Entities/River" unique_id=649476650 instance=ExtResource("16_ib6ow")]
+y_sort_enabled = true
+position = Vector2(-2259.8037, 538.8303)
+
+[node name="FishPickup3" parent="Entities/River" unique_id=502801052 instance=ExtResource("16_ib6ow")]
+y_sort_enabled = true
+position = Vector2(-2259.5227, -433.56494)
+
+[node name="FishPickup4" parent="Entities/River" unique_id=194137745 instance=ExtResource("16_ib6ow")]
+y_sort_enabled = true
+position = Vector2(-2268.5103, 824.84485)
+
+[node name="BushWallTopA" type="StaticBody2D" parent="Entities" unique_id=1954692521]
+position = Vector2(1100, 900)
+
+[node name="ColorRect" type="ColorRect" parent="Entities/BushWallTopA" unique_id=68387977]
+offset_left = -300.0
+offset_top = -32.0
+offset_right = 300.0
+offset_bottom = 32.0
+color = Color(0.29778054, 0.3493957, 0.08828842, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Entities/BushWallTopA" unique_id=571035277]
+shape = SubResource("RectangleShape2D_8j2p6")
+
+[node name="BushWallTopB" type="StaticBody2D" parent="Entities" unique_id=1277109647]
+position = Vector2(2050, 900)
+
+[node name="ColorRect" type="ColorRect" parent="Entities/BushWallTopB" unique_id=577690806]
+offset_left = -450.0
+offset_top = -32.0
+offset_right = 450.0
+offset_bottom = 32.0
+color = Color(0.29778054, 0.3493957, 0.08828842, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Entities/BushWallTopB" unique_id=487423627]
+shape = SubResource("RectangleShape2D_8gh2u")
+
+[node name="BushWallLeft" type="StaticBody2D" parent="Entities" unique_id=1126887414]
+position = Vector2(800, 1700)
+
+[node name="ColorRect" type="ColorRect" parent="Entities/BushWallLeft" unique_id=1031346144]
+offset_left = -32.0
+offset_top = -832.0
+offset_right = 32.0
+offset_bottom = 832.0
+color = Color(0.29778054, 0.3493957, 0.08828842, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Entities/BushWallLeft" unique_id=1540775166]
+shape = SubResource("RectangleShape2D_igh4p")
+
+[node name="SkillGate" parent="Entities" unique_id=1749420169 instance=ExtResource("16_j1rvj")]
+position = Vector2(1500, 900)
+rotation = 1.5707964
 
 [node name="HUD" parent="." unique_id=1135594786 node_paths=PackedStringArray("player") instance=ExtResource("3_gkin1")]
 player = NodePath("../Entities/TheYoungOne")
 
 [node name="DaySummary" parent="." unique_id=739714279 instance=ExtResource("7_p1yt6")]
+
+[node name="WorldBounds" type="StaticBody2D" parent="." unique_id=842537118]
+
+[node name="Top" type="CollisionShape2D" parent="WorldBounds" unique_id=1939735667]
+position = Vector2(0, -2550)
+shape = SubResource("RectangleShape2D_giyli")
+
+[node name="Bottom" type="CollisionShape2D" parent="WorldBounds" unique_id=546050620]
+position = Vector2(0, 2550)
+shape = SubResource("RectangleShape2D_ib6ow")
+
+[node name="Left" type="CollisionShape2D" parent="WorldBounds" unique_id=1661517344]
+position = Vector2(-2550, 0)
+shape = SubResource("RectangleShape2D_rr6hf")
+
+[node name="Right" type="CollisionShape2D" parent="WorldBounds" unique_id=1435263294]
+position = Vector2(2550, 0)
+shape = SubResource("RectangleShape2D_v0k4l")
+
+[node name="VillageZone" parent="." unique_id=1481583191 instance=ExtResource("20_rr6hf")]
+area_name = "The Village"
+size = Vector2(1000, 800)
+
+[node name="MeadowZone" parent="." unique_id=1560220581 instance=ExtResource("20_rr6hf")]
+position = Vector2(0, -1200)
+size = Vector2(1400, 800)
+
+[node name="ForestZone" parent="." unique_id=1021334030 instance=ExtResource("20_rr6hf")]
+position = Vector2(-1650, 200)
+area_name = "The Forest"
+size = Vector2(1700, 1600)
+
+[node name="GroveZone" parent="." unique_id=1328859924 instance=ExtResource("20_rr6hf")]
+position = Vector2(1650, 1700)
+area_name = "The Old Grove"
+size = Vector2(1700, 1600)

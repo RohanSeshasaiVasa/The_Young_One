@@ -1,0 +1,86 @@
+[gd_scene format=3 uid="uid://dc16g7d73hdck"]
+
+[ext_resource type="Script" uid="uid://bwakmljcf3mci" path="res://scripts/end_screen.gd" id="1_kq7ac"]
+
+[node name="EndScreen" type="Control" unique_id=1615418386]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_kq7ac")
+
+[node name="Background" type="ColorRect" parent="." unique_id=947273921]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.10134495, 0.20887455, 0.39897093, 1)
+
+[node name="CenterContainer" type="CenterContainer" parent="Background" unique_id=726840193]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Background/CenterContainer" unique_id=764944325]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="TitleLabel" type="Label" parent="Background/CenterContainer/VBoxContainer" unique_id=695809656]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="StoryLabel" type="Label" parent="Background/CenterContainer/VBoxContainer" unique_id=2115252626]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(600, 0)
+layout_mode = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="ElderList" type="Label" parent="Background/CenterContainer/VBoxContainer" unique_id=1123864173]
+unique_name_in_owner = true
+layout_mode = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SkillsLabel" type="Label" parent="Background/CenterContainer/VBoxContainer" unique_id=1920735622]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(600, 0)
+layout_mode = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="EpilogueLabel" type="Label" parent="Background/CenterContainer/VBoxContainer" unique_id=1160131891]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(600, 0)
+layout_mode = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Background/CenterContainer/VBoxContainer" unique_id=668634637]
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="PlayAgainButton" type="Button" parent="Background/CenterContainer/VBoxContainer/HBoxContainer" unique_id=1777855663]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Play again"
+
+[node name="MenuButton" type="Button" parent="Background/CenterContainer/VBoxContainer/HBoxContainer" unique_id=1932371481]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Main menu
+"

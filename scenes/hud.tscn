@@ -54,3 +54,14 @@ theme_override_font_sizes/font_size = 20
 [node name="DayLightBar" type="ProgressBar" parent="TopLeft/VBoxContainer" unique_id=89252394]
 unique_name_in_owner = true
 layout_mode = 2
+
+[node name="MessageLabel" type="Label" parent="." unique_id=766253689]
+unique_name_in_owner = true
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 80.0
+offset_bottom = 103.0
+grow_horizontal = 2
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 22
+horizontal_alignment = 1

@@ -1,6 +1,8 @@
 class_name DaySummary
 extends CanvasLayer
 
+const END_SCREEN := "res://scenes/end_screen.tscn"
+
 @onready var title_label: Label = %TitleLabel
 @onready var info_label: Label = %InfoLabel
 @onready var next_button: Button = %NextButton
@@ -36,15 +38,34 @@ func open() -> void:
 
 	info_label.text = "\n".join(lines)   # ← everything above must come BEFORE this line
 
-	next_button.text = "Finish" if GameState.is_last_day() else "Sleep until dawn"
+	next_button.text = "Finish" if _is_game_over() else "Sleep until dawn"
 	show()
 	next_button.grab_focus()
 	
 func _on_next_pressed() -> void:
 	hide()
-	if GameState.is_last_day():
-		GameState.reset()
+	if _is_game_over():
+		_save_results()
 		get_tree().paused = false
-		get_tree().reload_current_scene()
+		get_tree().change_scene_to_file(END_SCREEN)
 	else:
 		GameState.start_next_day()
+
+func _is_game_over() -> bool:
+	return GameState.is_last_day() or _all_elders_gone()
+	
+func _all_elders_gone() -> bool:
+	for node in get_tree().get_nodes_in_group("elders"):
+		if(node as Elder).is_alive():
+			return false
+	return true
+
+func _save_results() -> void:
+	GameState.results.clear()
+	for node in get_tree().get_nodes_in_group("elders"):
+		var elder := node as Elder
+		GameState.results.append({
+			"name": elder.data.display_name,
+			"alive": elder.is_alive(),
+			"skill": elder.data.skill_name if elder.has_taught else "",
+		})

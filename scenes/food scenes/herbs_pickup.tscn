@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://btaekpquqxl6n"]
+
+[ext_resource type="PackedScene" uid="uid://ty8m7iikr62k" path="res://scenes/food_pickup.tscn" id="1_syehl"]
+[ext_resource type="Resource" uid="uid://dfl2u5ntr5x2w" path="res://resources/Foods/herbs.tres" id="2_846w6"]
+
+[node name="HerbsPickup" unique_id=1756093116 instance=ExtResource("1_syehl")]
+data = ExtResource("2_846w6")
+
+[node name="Sprite2D" parent="." index="0" unique_id=897905504]
+modulate = Color(0.19948044, 0.542274, 0.19668284, 1)

@@ -15,6 +15,7 @@ script = ExtResource("1_3vd2j")
 data = ExtResource("2_muhfm")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=897905504]
+modulate = Color(0.94036186, 5.3425133e-06, 3.85046e-07, 1)
 scale = Vector2(0.25, 0.25)
 texture = ExtResource("1_lvhng")
 

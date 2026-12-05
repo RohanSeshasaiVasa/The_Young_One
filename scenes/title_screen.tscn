@@ -1,0 +1,77 @@
+[gd_scene format=3 uid="uid://4rcep3wvl050"]
+
+[ext_resource type="Script" uid="uid://dqw0ct2knhuxq" path="res://scripts/title_screen.gd" id="1_fgkus"]
+
+[node name="TitleScreen" type="Control" unique_id=1729838021]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_fgkus")
+
+[node name="Background" type="ColorRect" parent="." unique_id=118662932]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.16181281, 0.19814, 0.039103854, 1)
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=920184657]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer" unique_id=1206806672]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="TitleLabel" type="Label" parent="CenterContainer/VBoxContainer" unique_id=1827717083]
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+text = "The Young One"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="StoryLabel" type="Label" parent="CenterContainer/VBoxContainer" unique_id=242164645]
+custom_minimum_size = Vector2(560, 0)
+layout_mode = 2
+text = "The tribe has grown old. Their hands shake, their eyes are dim, and winter is seven days away. You are the only one who can still gather."
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="PlayButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=1025172395]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Play"
+
+[node name="HowToButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=1389263993]
+unique_name_in_owner = true
+layout_mode = 2
+text = "How to play"
+
+[node name="QuitButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=344665451]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Quit
+"
+
+[node name="HowToLabel" type="Label" parent="CenterContainer/VBoxContainer" unique_id=2059437733]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(560, 0)
+layout_mode = 2
+text = "WASD / Arrows: walk
+E: gather food, store it, talk to elders
+
+Bring food to the village store before dark. Anything left in your basket at night is lost.
+Each night the elders eat from the store. Fed elders grow stronger, hungry ones grow weaker.
+Keep an elder well fed and they will teach you something.
+Food spoils. Nuts keep forever, fish lasts only a day."
+autowrap_mode = 2
