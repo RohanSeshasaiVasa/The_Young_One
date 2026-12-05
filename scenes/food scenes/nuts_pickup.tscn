@@ -2,9 +2,12 @@
 
 [ext_resource type="PackedScene" uid="uid://ty8m7iikr62k" path="res://scenes/food_pickup.tscn" id="1_054rf"]
 [ext_resource type="Resource" uid="uid://dx8xwjuwt3ko1" path="res://resources/Foods/nuts.tres" id="2_50r7q"]
+[ext_resource type="Texture2D" uid="uid://dxjcql4avmne4" path="res://assets/Food_Icons/nuts.png" id="3_50r7q"]
 
 [node name="NutsPickup" unique_id=1756093116 instance=ExtResource("1_054rf")]
 data = ExtResource("2_50r7q")
 
 [node name="Sprite2D" parent="." index="0" unique_id=897905504]
-modulate = Color(0.34789827, 0.25755998, 0.1680839, 1)
+modulate = Color(1, 1, 1, 1)
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("3_50r7q")

@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dkjbihsjkvi1a"]
 
 [ext_resource type="Script" uid="uid://cs4wk2xjhatyu" path="res://scripts/the_young_one.gd" id="1_hjgbm"]
-[ext_resource type="Texture2D" uid="uid://h8p0vtvqhvrw" path="res://assets/icon.svg" id="1_mdlp5"]
+[ext_resource type="Texture2D" uid="uid://c1aec6afjvo7" path="res://assets/Characters/tilemap_packed.png" id="2_hjgbm"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_bde3n"]
 radius = 31.400637
@@ -14,8 +14,11 @@ motion_mode = 1
 script = ExtResource("1_hjgbm")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=623942321]
-scale = Vector2(0.5, 0.5)
-texture = ExtResource("1_mdlp5")
+scale = Vector2(4, 4)
+texture = ExtResource("2_hjgbm")
+hframes = 12
+vframes = 11
+frame = 85
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=868659731]
 shape = SubResource("CircleShape2D_bde3n")
@@ -32,3 +35,7 @@ collision_mask = 6
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PickupZone" unique_id=750157499]
 shape = SubResource("CircleShape2D_giyli")
+
+[node name="Prompt" type="Label" parent="." unique_id=1300939527]
+offset_right = 40.0
+offset_bottom = 23.0

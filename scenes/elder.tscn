@@ -1,13 +1,13 @@
 [gd_scene format=3 uid="uid://dcppel6ynwdra"]
 
 [ext_resource type="Script" uid="uid://ws2hxoilwt0n" path="res://scripts/elder.gd" id="1_3jugd"]
-[ext_resource type="Texture2D" uid="uid://h8p0vtvqhvrw" path="res://assets/icon.svg" id="1_rw0k3"]
+[ext_resource type="Texture2D" uid="uid://c1aec6afjvo7" path="res://assets/Characters/tilemap_packed.png" id="2_3jugd"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_bde3n"]
-radius = 24.0
+radius = 45.39824
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_giyli"]
-radius = 16.0
+radius = 49.648766
 
 [node name="Elder" type="Area2D" unique_id=1728897783]
 collision_layer = 4
@@ -16,8 +16,10 @@ monitoring = false
 script = ExtResource("1_3jugd")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=945893308]
-scale = Vector2(0.5, 0.5)
-texture = ExtResource("1_rw0k3")
+scale = Vector2(4, 4)
+texture = ExtResource("2_3jugd")
+hframes = 12
+vframes = 11
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=560051055]
 shape = SubResource("CircleShape2D_bde3n")
@@ -30,9 +32,9 @@ shape = SubResource("CircleShape2D_giyli")
 [node name="NameLabel" type="Label" parent="." unique_id=753919154]
 z_index = 10
 offset_left = -60.0
-offset_top = -56.0
+offset_top = -60.0
 offset_right = 60.0
-offset_bottom = 64.0
+offset_bottom = -37.0
 theme_override_constants/outline_size = 4
 horizontal_alignment = 1
 vertical_alignment = 1

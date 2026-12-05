@@ -1,10 +1,11 @@
 [gd_resource type="Resource" script_class="FoodData" format=3 uid="uid://dydr41bnampwp"]
 
 [ext_resource type="Script" uid="uid://gdy6erir6af8" path="res://scripts/food_data.gd" id="1_1v7l7"]
+[ext_resource type="Texture2D" uid="uid://dmlr0fd8ckxto" path="res://assets/Food_Icons/mushroom.png" id="1_orh11"]
 
 [resource]
 script = ExtResource("1_1v7l7")
 display_name = "Mushroom"
-color = Color(0.23031491, 0.23031494, 0.23031494, 1)
+icon = ExtResource("1_orh11")
 is_soft = true
 metadata/_custom_type_script = "uid://gdy6erir6af8"

@@ -17,7 +17,7 @@ func _ready() -> void:
 	daylight_bar.max_value = 1.0
 	daylight_bar.step = 0.0
 	daylight_bar.show_percentage = false
-	daylight_bar.custom_maximum_size = Vector2(200, 16)
+	daylight_bar.custom_minimum_size = Vector2(200, 16)
 	message_label.modulate.a = 0.0
 	GameState.message_posted.connect(_show_message)
 	if player == null:

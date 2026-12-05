@@ -1,11 +1,12 @@
 [gd_resource type="Resource" script_class="FoodData" format=3 uid="uid://dx8xwjuwt3ko1"]
 
+[ext_resource type="Texture2D" uid="uid://dxjcql4avmne4" path="res://assets/Food_Icons/nuts.png" id="1_lgleu"]
 [ext_resource type="Script" uid="uid://gdy6erir6af8" path="res://scripts/food_data.gd" id="1_skt0k"]
 
 [resource]
 script = ExtResource("1_skt0k")
 display_name = "Nuts"
-color = Color(0.34789827, 0.25755998, 0.1680839, 1)
+icon = ExtResource("1_lgleu")
 spoil_days = -1
 regrow_days = 3
 metadata/_custom_type_script = "uid://gdy6erir6af8"

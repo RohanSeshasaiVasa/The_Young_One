@@ -10,7 +10,7 @@
 [resource]
 script = ExtResource("2_a66rw")
 display_name = "Old Ama"
-color = Color(0.48395693, 0.50425345, 0.112303846, 1)
+sprite_coords = Vector2i(4, 8)
 intro_line = "My teeth are long gone, child. Only soft food for me."
 accepted_foods = Array[ExtResource("1_dyulf")]([ExtResource("2_2upll"), ExtResource("3_c28co"), ExtResource("4_fymdu"), ExtResource("5_c28co")])
 skill_id = "fishing"

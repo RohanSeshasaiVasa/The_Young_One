@@ -25,6 +25,7 @@ func _ready() -> void:
 		return
 	add_to_group("elders")
 	sprite.modulate = data.color
+	sprite.frame_coords = data.sprite_coords
 	name_label.text = data.display_name
 	speech.hide()
 	speech_timer.timeout.connect(speech.hide)

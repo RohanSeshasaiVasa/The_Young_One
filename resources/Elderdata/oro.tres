@@ -6,7 +6,7 @@
 [resource]
 script = ExtResource("2_rb8i4")
 display_name = "Blind Oro"
-color = Color(0.8414655, 0.1588184, 0.43418375, 1)
+sprite_coords = Vector2i(2, 7)
 intro_line = "My eyes are gone, but I remember the old paths."
 skill_id = "map"
 skill_name = "The Old Path"

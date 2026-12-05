@@ -1,5 +1,11 @@
 [gd_scene format=3 uid="uid://b148m8qt0or52"]
 
 [ext_resource type="PackedScene" uid="uid://ty8m7iikr62k" path="res://scenes/food_pickup.tscn" id="1_g1c2y"]
+[ext_resource type="Texture2D" uid="uid://cx4el5b01d7dx" path="res://assets/Food_Icons/berries.png" id="2_2oxl1"]
 
 [node name="BerriesPickup" unique_id=1756093116 instance=ExtResource("1_g1c2y")]
+
+[node name="Sprite2D" parent="." index="0" unique_id=897905504]
+modulate = Color(1, 1, 1, 1)
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("2_2oxl1")

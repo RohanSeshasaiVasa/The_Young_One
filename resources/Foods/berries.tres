@@ -1,10 +1,11 @@
 [gd_resource type="Resource" script_class="FoodData" format=3 uid="uid://bpasty2dbkba2"]
 
 [ext_resource type="Script" uid="uid://gdy6erir6af8" path="res://scripts/food_data.gd" id="1_l3tw6"]
+[ext_resource type="Texture2D" uid="uid://cx4el5b01d7dx" path="res://assets/Food_Icons/berries.png" id="1_ofnnr"]
 
 [resource]
 script = ExtResource("1_l3tw6")
 display_name = "Berries"
-color = Color(0.94036186, 5.3425133e-06, 3.85046e-07, 1)
+icon = ExtResource("1_ofnnr")
 is_soft = true
 metadata/_custom_type_script = "uid://gdy6erir6af8"

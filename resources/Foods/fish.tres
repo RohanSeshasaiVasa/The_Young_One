@@ -1,11 +1,12 @@
 [gd_resource type="Resource" script_class="FoodData" format=3 uid="uid://jc0477ausiuy"]
 
+[ext_resource type="Texture2D" uid="uid://dm15f6vda8lfr" path="res://assets/Food_Icons/fish.png" id="1_pa3x3"]
 [ext_resource type="Script" uid="uid://gdy6erir6af8" path="res://scripts/food_data.gd" id="1_sv7mc"]
 
 [resource]
 script = ExtResource("1_sv7mc")
 display_name = "Fish"
-color = Color(0.28543213, 0.46292603, 0.94015014, 1)
+icon = ExtResource("1_pa3x3")
 spoil_days = 1
 is_soft = true
 required_skill = "fishing"

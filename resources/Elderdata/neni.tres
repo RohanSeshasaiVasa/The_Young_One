@@ -6,7 +6,6 @@
 [resource]
 script = ExtResource("2_7gd2r")
 display_name = "Grandmother Neni"
-color = Color(0.16488132, 0.40859297, 0.42951855, 1)
 intro_line = "I know every plant in the forest. Keep me fed and I'll share."
 skill_id = "mushrooms"
 skill_name = "Mushroom lore"

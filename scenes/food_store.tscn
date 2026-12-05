@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://cjba36p5v3ecm"]
 
 [ext_resource type="Script" uid="uid://73kyeijwysls" path="res://scripts/food_store.gd" id="1_rpfuv"]
+[ext_resource type="Texture2D" uid="uid://c1aec6afjvo7" path="res://assets/Characters/tilemap_packed.png" id="2_52pmo"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_bde3n"]
 radius = 64.0
@@ -11,12 +12,12 @@ collision_mask = 0
 monitoring = false
 script = ExtResource("1_rpfuv")
 
-[node name="ColorRect" type="ColorRect" parent="." unique_id=1150751520]
-offset_left = -48.0
-offset_top = -48.0
-offset_right = 48.0
-offset_bottom = 48.0
-color = Color(0.5533121, 0.3740436, 0.13782126, 1)
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1517105139]
+scale = Vector2(6, 6)
+texture = ExtResource("2_52pmo")
+hframes = 12
+vframes = 11
+frame = 91
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1374172506]
 shape = SubResource("CircleShape2D_bde3n")
