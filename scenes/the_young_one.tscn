@@ -37,5 +37,11 @@ collision_mask = 6
 shape = SubResource("CircleShape2D_giyli")
 
 [node name="Prompt" type="Label" parent="." unique_id=1300939527]
+top_level = true
+z_index = 20
 offset_right = 40.0
 offset_bottom = 23.0
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 20
+text = "E"
+horizontal_alignment = 1

@@ -8,7 +8,7 @@ const MAX_HEALTH := 3
 var health: int = MAX_HEALTH
 var nights_fed: int = 0
 var has_taught: bool = false
-
+var _breath_time: float = 0.0
 var eaten_tonight: Array[StoredFood] = []
 var died_tonight: bool = false
 var poisoned_tonight: bool = false
@@ -30,6 +30,7 @@ func _ready() -> void:
 	speech.hide()
 	speech_timer.timeout.connect(speech.hide)
 	speech.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	_breath_time = randf() * TAU
 		
 func is_alive() -> bool:
 	return health > 0
@@ -41,6 +42,9 @@ func say(text: String) -> void:
 	speech.text = text
 	speech.show()
 	speech_timer.start()
+	var tween := create_tween()
+	tween.tween_property(sprite, "position:y", -10.0, 0.08)
+	tween.tween_property(sprite, "position:y", 0.0, 0.12)
 	
 func eat_from_store() -> void:
 	eaten_tonight.clear()
@@ -69,6 +73,7 @@ func eat_from_store() -> void:
 		health -= 1
 
 	if health <= 0:
+		sprite.scale = Vector2(4, 4)
 		health = 0
 		died_tonight = true
 		sprite.modulate = Color(0.3, 0.3, 0.3, 0.6)
@@ -131,3 +136,11 @@ func _get_status_text() -> String:
 			lines.append("Feed me well and I'll teach you %s (%d/%d)" % [
 				data.skill_name, nights_fed, data.nights_to_teach])
 	return "\n".join(lines)
+
+func _process(delta: float) -> void:
+	if data == null or not is_alive():
+		return
+	var pace := 2.0 if health > 1 else 0.8
+	_breath_time += delta * pace
+	var s := sin(_breath_time) * 0.06
+	sprite.scale = Vector2(4.0 * (1.0 - s * 0.5), 4.0 * (1.0 + s))

@@ -8,13 +8,20 @@ signal basket_full
 @export var basket_capacity:int = 5
 
 var basket: Array[FoodData] = []
+var _walk_time: float = 0.0
 
 @onready var pickup_zone: Area2D = $PickupZone
+@onready var sprite: Sprite2D = $Sprite2D         # NEW
+@onready var prompt: Label = $Prompt   
 
-func _physics_process(_delta: float) -> void:
+func _physics_process(delta: float) -> void:
 	var direction := Input.get_vector("move_left", "move_right", "move_up", "move_down")
 	velocity = direction * speed
 	move_and_slide()
+	_animate_walk(direction, delta)
+	
+func _process(_delta: float) -> void:
+	_update_prompt()
 	
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("interact"):
@@ -23,6 +30,29 @@ func _unhandled_input(event: InputEvent) -> void:
 			target.interact(self)
 		else:
 			try_pickup()
+			
+func _animate_walk(direction: Vector2, delta: float) -> void:
+	if direction.x != 0.0:
+		sprite.flip_h = direction.x < 0.0
+	if direction == Vector2.ZERO:
+		_walk_time = 0.0
+		sprite.position = sprite.position.lerp(Vector2.ZERO, 12.0 * delta)
+		sprite.rotation = lerpf(sprite.rotation, 0.0, 12.0 * delta)
+		return
+	_walk_time += delta * 12.0
+	sprite.position.y = -absf(sin(_walk_time)) * 6.0
+	sprite.rotation = sin(_walk_time) * 0.08
+			
+func _update_prompt() -> void:
+	var target: Node2D = _get_nearest_interactable()
+	if target == null:
+		target = _get_nearest_pickup()
+	if target == null:
+		prompt.hide()
+		return
+	prompt.show()
+	var bob := sin(Time.get_ticks_msec() / 150.0) * 3.0
+	prompt.global_position = target.global_position + Vector2(24, -64 + bob)
 			
 func empty_basket() -> void:
 	basket.clear()
